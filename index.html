@@ -8,150 +8,182 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #06090f;
-      color: #f1f5f9;
+      background-color: #05070c;
+      color: #f8fafc;
     }
     .font-mono-tech {
       font-family: 'JetBrains Mono', monospace;
     }
     .blueprint-grid {
-      background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(0, 229, 255, 0.07) 1px, transparent 1px);
       background-size: 28px 28px;
     }
-    .card-blueprint {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.85) 0%, rgba(10, 15, 28, 0.95) 100%);
-      border: 1px solid rgba(51, 65, 85, 0.75);
-      transition: all 0.25s ease;
-    }
-    .card-blueprint:hover {
-      border-color: rgba(14, 165, 233, 0.65);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px -10px rgba(2, 132, 199, 0.22);
-    }
     .glow-hero {
-      background: radial-gradient(circle at 50% 18%, rgba(14, 165, 233, 0.15) 0%, rgba(6, 9, 15, 0) 65%);
+      background: radial-gradient(circle at 50% 15%, rgba(0, 229, 255, 0.12) 0%, rgba(5, 7, 12, 0) 65%);
+    }
+    /* Cajas estilo lámina con bordes neón de alto contraste */
+    .box-cyan {
+      background: #0d121d;
+      border: 2px solid #00e5ff;
+      box-shadow: 0 0 24px -8px rgba(0, 229, 255, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .box-cyan:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 32px -4px rgba(0, 229, 255, 0.55);
+    }
+    .box-magenta {
+      background: #0d121d;
+      border: 2px solid #ff00aa;
+      box-shadow: 0 0 24px -8px rgba(255, 0, 170, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .box-magenta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 32px -4px rgba(255, 0, 170, 0.55);
+    }
+    .box-yellow {
+      background: #0d121d;
+      border: 2px solid #ffd600;
+      box-shadow: 0 0 24px -8px rgba(255, 214, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .box-yellow:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 32px -4px rgba(255, 214, 0, 0.55);
     }
     section[id] {
-      scroll-margin-top: 88px;
+      scroll-margin-top: 96px;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-500 selection:text-white">
+<body class="antialiased selection:bg-[#00e5ff] selection:text-black">
 
-  <!-- NAVBAR: Logo grande sin texto alt redundante + 4 enlaces funcionales -->
-  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#06090f]/95 backdrop-blur-md">
+  <!-- NAVBAR: Logo LOGO_ELHERIAN.webp grande y limpio + 4 enlaces funcionales -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#05070c]/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
       <a href="#inicio" aria-label="Inicio" class="flex items-center group">
-        <!-- Carga tu logo.png desde la raíz de GitHub; si aún no coincide el nombre, renderiza el faro vectorial limpio -->
         <img 
-          src="logo.png" 
+          src="LOGO_ELHERIAN.webp" 
           alt="" 
-          class="h-16 md:h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-          onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+          class="h-20 md:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
         />
-        <div id="logo-fallback" class="hidden flex items-center gap-3">
-          <svg class="h-16 w-16 text-white" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/>
-            <path d="M42 78L45 34H55L58 78H42Z" fill="currentColor"/>
-            <rect x="43" y="25" width="14" height="9" rx="1" stroke="currentColor" stroke-width="2.5"/>
-            <path d="M40 25L50 15L60 25H40Z" fill="currentColor"/>
-            <path d="M58 27L92 18V36L58 31V27Z" fill="url(#beam)" opacity="0.85"/>
-            <rect x="62" y="64" width="5" height="14" rx="1" fill="currentColor"/>
-            <rect x="70" y="56" width="5" height="22" rx="1" fill="currentColor"/>
-            <rect x="78" y="47" width="5" height="31" rx="1" fill="currentColor"/>
-            <defs>
-              <linearGradient id="beam" x1="58" y1="29" x2="92" y2="27" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#38bdf8"/>
-                <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-          </svg>
-          <span class="text-2xl font-bold tracking-wider text-white">ELHERIAN</span>
-        </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#servicios" class="hover:text-sky-400 transition-colors">Servicios</a>
-        <a href="#arquitectura" class="hover:text-sky-400 transition-colors">Arquitectura &amp; PoC</a>
-        <a href="#nosotros" class="hover:text-sky-400 transition-colors">Nosotros</a>
-        <a href="#contacto" class="rounded-full border border-sky-500/60 bg-sky-500/10 px-5 py-2 text-white hover:bg-sky-500 hover:text-white transition-all">
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+        <a href="#servicios" class="hover:text-[#00e5ff] transition-colors">Servicios</a>
+        <a href="#arquitectura" class="hover:text-[#ff00aa] transition-colors">Arquitectura &amp; PoC</a>
+        <a href="#nosotros" class="hover:text-[#ffd600] transition-colors">Nosotros</a>
+        <a href="#contacto" class="rounded-full border-2 border-[#00e5ff] bg-[#00e5ff]/10 px-6 py-2 text-white hover:bg-[#00e5ff] hover:text-black transition-all">
           Contacto
         </a>
       </nav>
 
-      <a href="#contacto" class="md:hidden rounded-full border border-sky-500/60 bg-sky-500/10 px-4 py-1.5 text-xs font-semibold text-sky-300">
+      <a href="#contacto" class="md:hidden rounded-full border-2 border-[#00e5ff] bg-[#00e5ff]/10 px-4 py-1.5 text-xs font-bold text-[#00e5ff]">
         Contacto
       </a>
     </div>
   </header>
 
-  <!-- 1. PORTADA COMPACTA: Titular proporcionado + 3 Tarjetas visibles en la primera pantalla -->
-  <section id="inicio" class="relative overflow-hidden blueprint-grid glow-hero pt-10 pb-14 md:pt-12 md:pb-16 border-b border-slate-800/70">
-    <div class="mx-auto max-w-6xl px-6 text-center">
-      <div class="inline-flex items-center gap-2 rounded-full border border-sky-500/40 bg-sky-950/40 px-3.5 py-1 text-[11px] font-semibold tracking-widest text-sky-400 uppercase mb-5 font-mono-tech">
+  <!-- 1. PORTADA: Titular proporcionado + 3 Bloques Horizontales Grandes (Cian / Magenta / Amarillo) -->
+  <section id="inicio" class="relative overflow-hidden blueprint-grid glow-hero pt-10 pb-16 md:pt-12 md:pb-20 border-b border-slate-800/70">
+    <div class="mx-auto max-w-7xl px-6 text-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#00e5ff]/50 bg-[#0d121d] px-4 py-1 text-xs font-bold tracking-widest text-[#00e5ff] uppercase mb-5 font-mono-tech">
         DATA &amp; ANALYTICS CONSULTING SPA · CHILE
       </div>
 
-      <h1 class="mx-auto max-w-3xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl leading-tight">
-        DECISIONES ESTRATÉGICAS EN TIEMPO REAL, <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-cyan-300">SIN SOBRECOSTOS</span>
+      <h1 class="mx-auto max-w-4xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl leading-tight">
+        DECISIONES ESTRATÉGICAS EN TIEMPO REAL, <span class="text-[#00e5ff]">SIN SOBRECOSTOS</span>
       </h1>
 
       <p class="mx-auto mt-3 text-base font-medium text-slate-200 sm:text-lg">
         Donde los datos cuentan su historia
       </p>
 
-      <p class="mx-auto mt-2.5 max-w-2xl text-sm text-slate-400 leading-relaxed">
-        Diseñamos ecosistemas de Business Intelligence, Ingeniería de Datos y Analítica Avanzada en la nube que consolidan tus operaciones y escalan con tu negocio sin pagar licencias innecesarias.
+      <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-400 leading-relaxed">
+        Diseñamos ecosistemas de Business Intelligence, Ingeniería de Datos y Analítica Avanzada en la nube que consolidan tus operaciones y escalan con tu negocio.
       </p>
 
-      <!-- 3 Tarjetas Ejecutivas subidas al primer pantallazo -->
-      <div class="mt-9 grid grid-cols-1 gap-5 md:grid-cols-3 text-left">
-        <div class="card-blueprint rounded-xl p-5">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-400">Eficiencia OPEX</span>
-            <span class="rounded bg-sky-500/10 px-2 py-0.5 font-mono-tech text-xs text-sky-300">TCO −45%</span>
+      <!-- 3 BLOQUES GRANDES HACIA LA DERECHA (Estilo lámina adjunta) -->
+      <div class="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-3 text-center">
+        
+        <!-- Bloque 1: Cian -->
+        <div class="box-cyan rounded-3xl p-8 flex flex-col items-center">
+          <div class="h-16 w-16 rounded-2xl border-2 border-[#00e5ff] bg-[#070b12] flex items-center justify-center mb-5">
+            <svg class="h-8 w-8 text-[#00e5ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
           </div>
-          <div class="text-xl font-bold text-white">Cero Licencias Ociosas</div>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Arquitecturas cloud-native y modelos embebidos que evitan pagar licencias individuales por cada usuario ejecutivo o externo.
-          </p>
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00e5ff]">
+            EFICIENCIA OPEX
+          </span>
+          <h2 class="mt-1.5 text-xl font-extrabold text-white">Cero Licencias Ociosas</h2>
+          <div class="mt-2 text-2xl font-extrabold text-[#ffd600]">−45% Costo Total (TCO)</div>
+          <p class="text-xs text-slate-400 mt-1">Arquitecturas Serverless &amp; App Owns Data</p>
+
+          <ul class="mt-6 space-y-2.5 text-left text-sm text-slate-300 w-full border-t border-slate-800 pt-5">
+            <li class="flex items-start gap-2"><span class="text-[#00e5ff] font-bold">•</span><span>Evita pagar licencias individuales por cada usuario ejecutivo o externo.</span></li>
+            <li class="flex items-start gap-2"><span class="text-[#00e5ff] font-bold">•</span><span>Consumo elástico en Azure y Fabric: pagas solo por uso efectivo.</span></li>
+            <li class="flex items-start gap-2"><span class="text-[#00e5ff] font-bold">•</span><span>Cero servidores físicos ni costos ocultos de mantenimiento.</span></li>
+          </ul>
         </div>
 
-        <div class="card-blueprint rounded-xl p-5">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-cyan-400">Automatización</span>
-            <span class="rounded bg-cyan-500/10 px-2 py-0.5 font-mono-tech text-xs text-cyan-300">24/7 Cloud</span>
+        <!-- Bloque 2: Magenta -->
+        <div class="box-magenta rounded-3xl p-8 flex flex-col items-center">
+          <div class="h-16 w-16 rounded-2xl border-2 border-[#ff00aa] bg-[#070b12] flex items-center justify-center mb-5">
+            <svg class="h-8 w-8 text-[#ff00aa]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
           </div>
-          <div class="text-xl font-bold text-white">Refresco Continuo</div>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Pipelines automatizados desde tus sistemas ERP, CRM y APIs; elimina los reportes manuales en Excel y errores de consolidación.
-          </p>
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#ff00aa]">
+            AUTOMATIZACIÓN TOTAL
+          </span>
+          <h2 class="mt-1.5 text-xl font-extrabold text-white">Refresco Continuo 24/7</h2>
+          <div class="mt-2 text-2xl font-extrabold text-[#ff00aa]">100% Cloud-Native</div>
+          <p class="text-xs text-slate-400 mt-1">Pipelines ETL &amp; Modelos Semánticos</p>
+
+          <ul class="mt-6 space-y-2.5 text-left text-sm text-slate-300 w-full border-t border-slate-800 pt-5">
+            <li class="flex items-start gap-2"><span class="text-[#ff00aa] font-bold">•</span><span>Conexión directa con ERP, CRM, APIs y bases de datos actuales.</span></li>
+            <li class="flex items-start gap-2"><span class="text-[#ff00aa] font-bold">•</span><span>Elimina la consolidación manual en planillas Excel y errores humanos.</span></li>
+            <li class="flex items-start gap-2"><span class="text-[#ff00aa] font-bold">•</span><span>Indicadores ejecutivos listos para directorio en cualquier dispositivo.</span></li>
+          </ul>
         </div>
 
-        <div class="card-blueprint rounded-xl p-5">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-emerald-400">Gobernanza</span>
-            <span class="rounded bg-emerald-500/10 px-2 py-0.5 font-mono-tech text-xs text-emerald-300">RLS &amp; ISO 27001</span>
+        <!-- Bloque 3: Amarillo -->
+        <div class="box-yellow rounded-3xl p-8 flex flex-col items-center">
+          <div class="h-16 w-16 rounded-2xl border-2 border-[#ffd600] bg-[#070b12] flex items-center justify-center mb-5">
+            <svg class="h-8 w-8 text-[#ffd600]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
           </div>
-          <div class="text-xl font-bold text-white">Seguridad Granular</div>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Control de acceso dinámico por rol, unidad de negocio o país, alineado con estándares internacionales y normativa chilena vigente.
-          </p>
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#ffd600]">
+            GOBERNANZA &amp; SEGURIDAD
+          </span>
+          <h2 class="mt-1.5 text-xl font-extrabold text-white">Control Granular &amp; RLS</h2>
+          <div class="mt-2 text-2xl font-extrabold text-[#ffd600]">ISO 27001 &amp; Ley 21.719</div>
+          <p class="text-xs text-slate-400 mt-1">Seguridad por Rol, Sucursal o País</p>
+
+          <ul class="mt-6 space-y-2.5 text-left text-sm text-slate-300 w-full border-t border-slate-800 pt-5">
+            <li class="flex items-start gap-2"><span class="text-[#ffd600] font-bold">•</span><span>Cada gerente o cliente externo visualiza estrictamente sus datos.</span></li>
+            <li class="flex items-start gap-2"><span class="text-[#ffd600] font-bold">•</span><span>Trazabilidad completa y cumplimiento normativo chileno vigente.</span></li>
+            <li class="flex items-start gap-2"><span class="text-[#ffd600] font-bold">•</span><span>Infraestructura y código 100% bajo propiedad de tu empresa.</span></li>
+          </ul>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- 2. SERVICIOS: Qué hacemos (Correlación directa con las propuestas de valor anteriores) -->
+  <!-- 2. SERVICIOS: Qué hacemos (3 bloques amplios alineados horizontalmente) -->
   <section id="servicios" class="py-16 md:py-20 border-b border-slate-800/70">
     <div class="mx-auto max-w-7xl px-6">
-      <div class="max-w-3xl">
-        <span class="font-mono-tech text-xs font-semibold uppercase tracking-widest text-sky-400">01 · Qué Hacemos</span>
-        <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#00e5ff]">01 · Qué Hacemos</span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
           Soluciones diseñadas para impacto financiero y continuidad operacional
         </h2>
         <p class="mt-2.5 text-sm sm:text-base text-slate-400">
@@ -159,351 +191,182 @@
         </p>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <div class="card-blueprint rounded-xl p-6 flex flex-col justify-between">
+      <div class="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <!-- Servicio 1 -->
+        <div class="box-cyan rounded-3xl p-8 flex flex-col justify-between">
           <div>
-            <div class="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-400 font-mono-tech text-sm font-bold">
-              01
+            <div class="flex items-center justify-between mb-5">
+              <span class="rounded-xl border-2 border-[#00e5ff] bg-[#070b12] px-3.5 py-1.5 font-mono-tech text-sm font-bold text-[#00e5ff]">
+                PILAR 01
+              </span>
+              <span class="font-mono-tech text-xs text-slate-400">Power BI · Fabric</span>
             </div>
-            <h3 class="text-lg font-bold text-white">Modernización BI &amp; Power BI</h3>
-            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-              Unificamos fuentes dispersas en un modelo semántico único con métricas DAX estandarizadas y tableros ejecutivos listos para directorio.
+            <h3 class="text-xl font-extrabold text-white">Modernización BI &amp; Analítica Ejecutiva</h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Unificamos fuentes dispersas en un modelo semántico único (Star Schema) con métricas DAX estandarizadas y tableros interactivos de alta velocidad listos para la toma de decisiones directivas.
             </p>
           </div>
-          <div class="mt-5 pt-3.5 border-t border-slate-800/80 font-mono-tech text-xs text-slate-500">
-            Power BI · Fabric · Modelo Estrella
-          </div>
+          <ul class="mt-6 space-y-2 text-xs text-slate-400 border-t border-slate-800 pt-4">
+            <li>• Homologación histórica multi-empresa y multi-moneda</li>
+            <li>• Portales embebidos sin sobrecosto de licencias individuales</li>
+          </ul>
         </div>
 
-        <div class="card-blueprint rounded-xl p-6 flex flex-col justify-between">
+        <!-- Servicio 2 -->
+        <div class="box-magenta rounded-3xl p-8 flex flex-col justify-between">
           <div>
-            <div class="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 font-mono-tech text-sm font-bold">
-              02
+            <div class="flex items-center justify-between mb-5">
+              <span class="rounded-xl border-2 border-[#ff00aa] bg-[#070b12] px-3.5 py-1.5 font-mono-tech text-sm font-bold text-[#ff00aa]">
+                PILAR 02
+              </span>
+              <span class="font-mono-tech text-xs text-slate-400">Azure · AWS · Python</span>
             </div>
-            <h3 class="text-lg font-bold text-white">Arquitectura Cloud &amp; OPEX</h3>
-            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-              Diseñamos e implementamos plataformas serverless en Azure y AWS donde pagas solo por uso real, eliminando servidores físicos ociosos.
+            <h3 class="text-xl font-extrabold text-white">Ingeniería Cloud &amp; Optimización OPEX</h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Diseñamos e implementamos plataformas de datos serverless en Azure y AWS donde pagas exclusivamente por consumo real, automatizando ingestas desde APIs, ERP y bases operacionales.
             </p>
           </div>
-          <div class="mt-5 pt-3.5 border-t border-slate-800/80 font-mono-tech text-xs text-slate-500">
-            Azure SQL · Functions · Serverless
-          </div>
+          <ul class="mt-6 space-y-2 text-xs text-slate-400 border-t border-slate-800 pt-4">
+            <li>• Pipelines automatizados con tolerancia a fallos y alertas</li>
+            <li>• Modelos predictivos y forecasting aplicado a demanda y riesgo</li>
+          </ul>
         </div>
 
-        <div class="card-blueprint rounded-xl p-6 flex flex-col justify-between">
+        <!-- Servicio 3 -->
+        <div class="box-yellow rounded-3xl p-8 flex flex-col justify-between">
           <div>
-            <div class="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 font-mono-tech text-sm font-bold">
-              03
+            <div class="flex items-center justify-between mb-5">
+              <span class="rounded-xl border-2 border-[#ffd600] bg-[#070b12] px-3.5 py-1.5 font-mono-tech text-sm font-bold text-[#ffd600]">
+                PILAR 03
+              </span>
+              <span class="font-mono-tech text-xs text-slate-400">ITIL 4 · ISO 27001</span>
             </div>
-            <h3 class="text-lg font-bold text-white">Analítica Predictiva &amp; ML</h3>
-            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-              Modelos estadísticos y de aprendizaje automático aplicados a proyección de demanda, detección de anomalías y retención de clientes.
+            <h3 class="text-xl font-extrabold text-white">Gobernanza, Seguridad &amp; Continuidad</h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Aseguramos calidad del dato, control de acceso dinámico (RLS) y cumplimiento normativo bajo estándares internacionales, respaldados por más de 20 años de experiencia en Service Delivery.
             </p>
           </div>
-          <div class="mt-5 pt-3.5 border-t border-slate-800/80 font-mono-tech text-xs text-slate-500">
-            Python · Scikit-Learn · Forecasting
-          </div>
-        </div>
-
-        <div class="card-blueprint rounded-xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-mono-tech text-sm font-bold">
-              04
-            </div>
-            <h3 class="text-lg font-bold text-white">Gobernanza &amp; Continuidad</h3>
-            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-              Aseguramos calidad del dato, seguridad por usuario y cumplimiento normativo con respaldo senior en Service Delivery Management.
-            </p>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-slate-800/80 font-mono-tech text-xs text-slate-500">
-            ITIL 4 · ISO 27001 · Ley 21.719
-          </div>
+          <ul class="mt-6 space-y-2 text-xs text-slate-400 border-t border-slate-800 pt-4">
+            <li>• Alineación con Ley Ciberseguridad y Protección de Datos</li>
+            <li>• Gestión de SLAs, continuidad operativa y auditoría técnica</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. ARQUITECTURA & PoC: Cómo lo hacemos (5 capas incluyendo Documentación) + Comparativa -->
-  <section id="arquitectura" class="py-16 md:py-20 bg-[#080d17] border-b border-slate-800/70">
+  <!-- 3. ARQUITECTURA & PoC: Cómo lo hacemos (3 fases amplias incluyendo Documentación) + Comparativa 3 bloques -->
+  <section id="arquitectura" class="py-16 md:py-20 bg-[#080b12] border-b border-slate-800/70">
     <div class="mx-auto max-w-7xl px-6">
-      <div class="max-w-3xl">
-        <span class="font-mono-tech text-xs font-semibold uppercase tracking-widest text-sky-400">02 · Cómo Lo Hacemos</span>
-        <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          De datos dispersos a control ejecutivo documentado en 5 etapas
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#ff00aa]">02 · Cómo Lo Hacemos</span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          De datos dispersos a una solución documentada en 3 fases
         </h2>
         <p class="mt-2.5 text-sm sm:text-base text-slate-400">
-          Validamos el valor sobre tus propios datos mediante una Prueba de Concepto (PoC) funcional antes de escalar a producción.
+          Validamos el valor sobre tus propios datos con una Prueba de Concepto (PoC) antes de escalar a producción.
         </p>
       </div>
 
-      <!-- Flujo de 5 pasos conectado (incluye Documentación de la Solución) -->
-      <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div class="card-blueprint rounded-xl p-5">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="font-mono-tech text-[11px] font-bold text-sky-400">1. INGESTA</span>
-            <span class="hidden lg:inline text-sky-500 font-bold">→</span>
+      <!-- Flujo de 3 Macro-Fases hacia la derecha (incluye Documentación de la Solución) -->
+      <div class="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <!-- Fase 1 -->
+        <div class="box-cyan rounded-3xl p-8">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono-tech text-xs font-extrabold uppercase tracking-wider text-[#00e5ff]">FASE 1 · DIAGNÓSTICO &amp; PoC</span>
+            <span class="text-[#00e5ff] font-bold text-lg">→</span>
           </div>
-          <h3 class="text-base font-bold text-white">Conectores &amp; APIs</h3>
-          <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-            Extracción programada e incremental desde tus ERP, CRM o bases locales sin afectar la operación diaria.
+          <h3 class="text-xl font-extrabold text-white">Ingesta &amp; Modelo Único</h3>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+            Conectamos tus fuentes críticas (ERP, CRM, APIs) y estructuramos un modelo estrella limpio y auditado, demostrando resultados reales mediante una Prueba de Concepto ágil.
           </p>
         </div>
 
-        <div class="card-blueprint rounded-xl p-5">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="font-mono-tech text-[11px] font-bold text-cyan-400">2. MODELADO</span>
-            <span class="hidden lg:inline text-cyan-500 font-bold">→</span>
+        <!-- Fase 2 -->
+        <div class="box-magenta rounded-3xl p-8">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono-tech text-xs font-extrabold uppercase tracking-wider text-[#ff00aa]">FASE 2 · DESPLIEGUE CLOUD</span>
+            <span class="text-[#ff00aa] font-bold text-lg">→</span>
           </div>
-          <h3 class="text-base font-bold text-white">Star Schema Cloud</h3>
-          <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-            Limpieza, homologación histórica y reglas de negocio centralizadas en una única fuente de verdad auditable.
+          <h3 class="text-xl font-extrabold text-white">Motor BI, KPIs &amp; Seguridad RLS</h3>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+            Publicamos los tableros ejecutivos con refresco automatizado y reglas de seguridad granular por usuario o unidad de negocio bajo tu propia suscripción cloud.
           </p>
         </div>
 
-        <div class="card-blueprint rounded-xl p-5">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="font-mono-tech text-[11px] font-bold text-indigo-400">3. ANALÍTICA</span>
-            <span class="hidden lg:inline text-indigo-500 font-bold">→</span>
+        <!-- Fase 3: Documentación de la Solución -->
+        <div class="box-yellow rounded-3xl p-8">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono-tech text-xs font-extrabold uppercase tracking-wider text-[#ffd600]">FASE 3 · CIERRE &amp; GOBIERNO</span>
+            <span class="text-[#ffd600] font-bold text-lg">✓</span>
           </div>
-          <h3 class="text-base font-bold text-white">BI &amp; KPIs Ejecutivos</h3>
-          <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-            Modelos semánticos de alta velocidad con indicadores interactivos, multi-moneda o bilingües listos para decidir.
-          </p>
-        </div>
-
-        <div class="card-blueprint rounded-xl p-5">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="font-mono-tech text-[11px] font-bold text-emerald-400">4. SEGURIDAD</span>
-            <span class="hidden lg:inline text-emerald-400 font-bold">→</span>
-          </div>
-          <h3 class="text-base font-bold text-white">Acceso &amp; RLS</h3>
-          <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-            Distribución segura donde cada gerente, sucursal o cliente externo visualiza solo su información asignada.
-          </p>
-        </div>
-
-        <div class="card-blueprint rounded-xl p-5 border-sky-500/40">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="font-mono-tech text-[11px] font-bold text-amber-400">5. ENTREGA</span>
-            <span class="text-amber-400 font-bold">✓</span>
-          </div>
-          <h3 class="text-base font-bold text-white">Documentación Técnica</h3>
-          <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-            Diccionario de datos, arquitectura, manuales operativos y transferencia completa al equipo interno.
+          <h3 class="text-xl font-extrabold text-white">Documentación &amp; Transferencia</h3>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+            Entregamos la documentación completa de la solución: diagramas de arquitectura, diccionario de datos, manuales operativos y capacitación total a tu equipo interno.
           </p>
         </div>
       </div>
 
-      <!-- Callout Ventaja Clave -->
-      <div class="mt-6 rounded-xl border border-sky-500/30 bg-sky-950/20 p-4 px-6">
-        <p class="text-xs sm:text-sm text-slate-200">
-          <span class="font-bold text-sky-400">VENTAJA CLAVE DE PROPIEDAD:</span> Toda la infraestructura se despliega directamente bajo la suscripción cloud de tu empresa: <span class="text-white font-semibold">100% propiedad del código, modelos y documentación</span>, sin intermediarios ni cajas negras.
-        </p>
-      </div>
-
-      <!-- Comparativa Ejecutiva -->
-      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div class="rounded-xl border-2 border-sky-500/60 bg-slate-900/90 p-6 shadow-xl shadow-sky-950/30">
-          <div class="flex items-center justify-between">
-            <span class="rounded-full bg-sky-500/20 px-3 py-1 font-mono-tech text-xs font-bold text-sky-300">
-              ENFOQUE ELHERIAN (RECOMENDADO)
-            </span>
-            <span class="font-mono-tech text-xs text-emerald-400 font-semibold">Eficiencia Comprobada</span>
+      <!-- Comparativa Ejecutiva en 3 bloques (Idéntica a la imagen de referencia) -->
+      <div class="mt-14">
+        <h3 class="text-center text-lg font-bold text-slate-200 mb-8">Comparativa de Modelos de Implementación</h3>
+        <div class="grid grid-cols-1 gap-7 lg:grid-cols-3 text-center">
+          
+          <!-- Opción Recomendada: Cian -->
+          <div class="box-cyan rounded-3xl p-8 flex flex-col items-center">
+            <div class="h-14 w-14 rounded-2xl border-2 border-[#00e5ff] bg-[#070b12] flex items-center justify-center mb-4 text-2xl">
+              🏆
+            </div>
+            <span class="font-mono-tech text-xs font-bold uppercase text-[#00e5ff]">MODELO ELHERIAN (RECOMENDADO)</span>
+            <h4 class="mt-1 text-lg font-extrabold text-white">Cloud-Native + PoC Ágil</h4>
+            <div class="mt-2 text-2xl font-extrabold text-[#ffd600]">Hasta −45% en TCO</div>
+            <p class="text-xs text-slate-400 mt-1">Propiedad 100% del cliente desde el día 1</p>
+            <ul class="mt-5 space-y-2 text-left text-xs text-slate-300 w-full border-t border-slate-800 pt-4">
+              <li>• Prueba de Concepto funcional en días sobre datos reales.</li>
+              <li>• Cero licencias individuales para lectores externos.</li>
+              <li>• Documentación técnica y transferencia completa.</li>
+              <li>• Sin costos ocultos de transferencia ni intermediarios.</li>
+            </ul>
           </div>
-          <h3 class="mt-3.5 text-lg font-bold text-white">Arquitectura Cloud Optimizada &amp; PoC Ágil</h3>
-          <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
-            <li class="flex items-start gap-2.5">
-              <span class="text-sky-400 font-bold">✓</span>
-              <span><strong>Prueba de Concepto funcional en días</strong> sobre tus propios datos antes de comprometer grandes presupuestos.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-sky-400 font-bold">✓</span>
-              <span><strong>Ahorro sustancial en licenciamiento</strong> mediante esquemas embebidos y recursos serverless bajo demanda.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-sky-400 font-bold">✓</span>
-              <span><strong>Entrega estructurada por hitos</strong> con documentación completa y transferencia al equipo interno.</span>
-            </li>
-          </ul>
-        </div>
 
-        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-6">
-          <div class="flex items-center justify-between">
-            <span class="rounded-full bg-slate-800 px-3 py-1 font-mono-tech text-xs font-semibold text-slate-400">
-              CONSULTORÍA TRADICIONAL
-            </span>
-            <span class="font-mono-tech text-xs text-rose-400/80">Alto Sobrecosto</span>
+          <!-- Opción No Viable: Magenta -->
+          <div class="box-magenta rounded-3xl p-8 flex flex-col items-center">
+            <div class="h-14 w-14 rounded-2xl border-2 border-[#ff00aa] bg-[#070b12] flex items-center justify-center mb-4 text-2xl">
+              ⛔
+            </div>
+            <span class="font-mono-tech text-xs font-bold uppercase text-[#ff00aa]">ESQUEMA TRADICIONAL (COSTOSO)</span>
+            <h4 class="mt-1 text-lg font-extrabold text-white">Licenciamiento Individual Rígido</h4>
+            <div class="mt-2 text-2xl font-extrabold text-[#ff00aa]">2x Sobrecosto Anual</div>
+            <p class="text-xs text-slate-400 mt-1">Pago recurrente por cada usuario activo</p>
+            <ul class="mt-5 space-y-2 text-left text-xs text-slate-300 w-full border-t border-slate-800 pt-4">
+              <li>• Obliga a comprar licencias Pro para cada ejecutivo.</li>
+              <li>• Meses de levantamiento teórico antes de ver valor.</li>
+              <li>• Gestión manual de cuentas y permisos externos.</li>
+              <li>• Dependencia continua del proveedor para cambios.</li>
+            </ul>
           </div>
-          <h3 class="mt-3.5 text-lg font-bold text-slate-300">Proyectos Extensos y Licenciamiento Rígido</h3>
-          <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
-            <li class="flex items-start gap-2.5">
-              <span class="text-rose-400/80 font-bold">✕</span>
-              <span>Meses de levantamiento teórico antes de visualizar el primer indicador real de negocio.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-rose-400/80 font-bold">✕</span>
-              <span>Compra obligatoria de licencias individuales por cada ejecutivo o usuario externo que consulta reportes.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-rose-400/80 font-bold">✕</span>
-              <span>Dependencia operativa de planillas locales, gateways manuales y falta de documentación técnica.</span>
-            </li>
-          </ul>
+
+          <!-- Opción Subóptima: Amarillo -->
+          <div class="box-yellow rounded-3xl p-8 flex flex-col items-center">
+            <div class="h-14 w-14 rounded-2xl border-2 border-[#ffd600] bg-[#070b12] flex items-center justify-center mb-4 text-2xl">
+              ⚠️
+            </div>
+            <span class="font-mono-tech text-xs font-bold uppercase text-[#ffd600]">OPERACIÓN MANUAL (RIESGOSA)</span>
+            <h4 class="mt-1 text-lg font-extrabold text-white">Planillas Locales &amp; Silos</h4>
+            <div class="mt-2 text-2xl font-extrabold text-[#ffd600]">Alta Latencia &amp; Error</div>
+            <p class="text-xs text-slate-400 mt-1">Horas hombre perdidas en consolidación</p>
+            <ul class="mt-5 space-y-2 text-left text-xs text-slate-300 w-full border-t border-slate-800 pt-4">
+              <li>• Reportes desactualizados al momento de decidir.</li>
+              <li>• Versiones contradictorias entre gerencias.</li>
+              <li>• Brechas de seguridad y fuga de información sensible.</li>
+              <li>• Imposibilidad de escalar sin contratar más personal.</li>
+            </ul>
+          </div>
+
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. NOSOTROS: Quiénes respaldan el proyecto (Enlace #nosotros funcional) -->
-  <section id="nosotros" class="py-16 md:py-20 border-b border-slate-800/70">
-    <div class="mx-auto max-w-7xl px-6">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
-        <div class="lg:col-span-6">
-          <span class="font-mono-tech text-xs font-semibold uppercase tracking-widest text-sky-400">03 · Nosotros</span>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Rigor de gran consultora con la agilidad de atención directa
-          </h2>
-          <p class="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed">
-            En <strong class="text-white">Elherian (Data &amp; Analytics Consulting SpA)</strong> combinamos más de 20 años liderando servicios tecnológicos críticos y gestión de SLAs con ingeniería de datos moderna y ciencia de datos aplicada.
-          </p>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Trabajamos bajo el marco estructurado <strong class="text-sky-300">PACE (Plan, Analyze, Construct, Execute)</strong>, asegurando que cada proyecto tenga alcances claros, plazos predecibles, documentación auditada y cero cajas negras.
-          </p>
-        </div>
-
-        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="card-blueprint rounded-xl p-5">
-            <div class="font-mono-tech text-2xl font-extrabold text-sky-400">+20 Años</div>
-            <div class="mt-1 font-semibold text-white">Service Delivery &amp; TI</div>
-            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-              Trayectoria en contratos críticos para Banca, Retail, Energía y Sector Público.
-            </p>
-          </div>
-
-          <div class="card-blueprint rounded-xl p-5">
-            <div class="font-mono-tech text-2xl font-extrabold text-cyan-400">PACE</div>
-            <div class="mt-1 font-semibold text-white">Ejecución Predecible</div>
-            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-              Hitos verificables desde el diagnóstico inicial hasta la puesta en marcha y capacitación.
-            </p>
-          </div>
-
-          <div class="card-blueprint rounded-xl p-5">
-            <div class="font-mono-tech text-2xl font-extrabold text-indigo-400">Multi-Cloud</div>
-            <div class="mt-1 font-semibold text-white">Azure, Fabric &amp; AWS</div>
-            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-              Arquitecturas agnósticas optimizadas para el ecosistema tecnológico actual de tu empresa.
-            </p>
-          </div>
-
-          <div class="card-blueprint rounded-xl p-5">
-            <div class="font-mono-tech text-2xl font-extrabold text-emerald-400">100% Tuyo</div>
-            <div class="mt-1 font-semibold text-white">Sin Amarres Técnicos</div>
-            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-              Repositorios, modelos y documentación entregados íntegramente a tu equipo.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. CONTACTO: Formulario directo hacia contacto@elherian.cl (Enlace #contacto funcional) -->
-  <section id="contacto" class="py-16 md:py-24 blueprint-grid">
-    <div class="mx-auto max-w-4xl px-6">
-      <div class="card-blueprint rounded-2xl p-6 sm:p-10 border-sky-500/30">
-        <div class="text-center max-w-2xl mx-auto">
-          <span class="font-mono-tech text-xs font-semibold uppercase tracking-widest text-sky-400">04 · Contacto Directo</span>
-          <h2 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-            Solicita una evaluación de tu arquitectura de datos
-          </h2>
-          <p class="mt-2.5 text-sm text-slate-400">
-            Completa los datos y tu consulta será enviada directamente a <span class="text-sky-300 font-mono-tech">contacto@elherian.cl</span>.
-          </p>
-        </div>
-
-        <form id="contact-form" class="mt-8 space-y-5">
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Nombre y Cargo *</label>
-              <input type="text" id="nombre" name="nombre" required placeholder="Ej. Carolina Pérez · Gerente TI"
-                class="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none" />
-            </div>
-            <div>
-              <label for="empresa" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Empresa *</label>
-              <input type="text" id="empresa" name="empresa" required placeholder="Nombre de tu organización"
-                class="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Correo Corporativo *</label>
-              <input type="email" id="email" name="email" required placeholder="nombre@empresa.cl"
-                class="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none" />
-            </div>
-            <div>
-              <label for="interes" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Área de Interés</label>
-              <select id="interes" name="interes"
-                class="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-white focus:border-sky-500 focus:outline-none">
-                <option value="Modernización BI & Power BI">Modernización BI &amp; Power BI</option>
-                <option value="Arquitectura Cloud & Optimización OPEX">Arquitectura Cloud &amp; Optimización OPEX</option>
-                <option value="Prueba de Concepto (PoC)">Prueba de Concepto (PoC)</option>
-                <option value="Analítica Predictiva & ML">Analítica Predictiva &amp; ML</option>
-                <option value="Gobernanza & Seguridad de Datos">Gobernanza &amp; Seguridad de Datos</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label for="mensaje" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Desafío o Necesidad Actual *</label>
-            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos brevemente tus fuentes de datos actuales, cantidad aproximada de usuarios o el objetivo que buscas resolver..."
-              class="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"></textarea>
-          </div>
-
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-            <button type="submit"
-              class="w-full sm:w-auto rounded-full bg-sky-600 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-600/25 hover:bg-sky-500 transition-all cursor-pointer">
-              Enviar Consulta a contacto@elherian.cl
-            </button>
-            <span id="form-status" class="text-xs text-emerald-400 font-medium hidden">
-              ✓ Preparando envío a contacto@elherian.cl...
-            </span>
-          </div>
-        </form>
-
-        <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-mono-tech">
-          <span>Data &amp; Analytics Consulting SpA · Chile</span>
-          <span>contacto@elherian.cl · https://elherian.cl</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const nombre = document.getElementById('nombre').value.trim();
-      const empresa = document.getElementById('empresa').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const interes = document.getElementById('interes').value;
-      const mensaje = document.getElementById('mensaje').value.trim();
-
-      const status = document.getElementById('form-status');
-      status.classList.remove('hidden');
-
-      const subject = encodeURIComponent(`[Consulta Web Elherian] ${interes} - ${empresa}`);
-      const body = encodeURIComponent(
-        `Nombre / Cargo: ${nombre}\n` +
-        `Empresa: ${empresa}\n` +
-        `Correo de contacto: ${email}\n` +
-        `Área de interés: ${interes}\n\n` +
-        `Mensaje:\n${mensaje}`
-      );
-
-      window.location.href = `mailto:contacto@elherian.cl?subject=${subject}&body=${body}`;
-    });
-  </script>
-
-</body>
-</html>
+  <!-- 4. NOSOTROS: Respaldo Senior + Metodología PACE (3 bloques horizontales) -->
+  <section id="nosotros" class="py-16
