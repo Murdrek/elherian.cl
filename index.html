@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELHERIAN | Inteligencia de Datos, Arquitectura Cloud & Gobernanza TI</title>
-  <link rel="icon" type="image/png" href="img/LOGO.png">
+  <title>ELHERIAN | Ingeniería de Datos, Cloud & Gobernanza TI</title>
+  <link rel="icon" type="image/png" href="img/logo-elherian.png">
   <meta name="description" content="Elherian - Consultoría estratégica en Ciencia de Datos Aplicada, Business Intelligence, Arquitectura Cloud AWS, IoT y Gobernanza TI liderada por Marcelo Domínguez." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #090b0f;
-      --bg-section: #0f131a;
-      --bg-card: #151b24;
-      --bg-card-hover: #1b2330;
-      --accent: #00d4ff;
-      --accent-hover: #38e0ff;
-      --accent-glow: rgba(0, 212, 255, 0.16);
+      --bg-dark: #0f1115;
+      --bg-section: #15181e;
+      --bg-card: #1b1f27;
+      --bg-card-hover: #222731;
+      --accent: #e5b822;
+      --accent-hover: #f3c62f;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
-      --border-subtle: #222b38;
+      --border-subtle: #272c36;
     }
 
     * {
@@ -57,15 +56,15 @@
       top: 0;
       width: 100%;
       z-index: 1000;
-      background: rgba(9, 11, 15, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(15, 17, 21, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .nav-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -74,47 +73,33 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border: 2px solid var(--accent);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--accent);
-      box-shadow: 0 0 15px var(--accent-glow);
+      gap: 0.85rem;
     }
 
     .brand-title {
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: #ffffff;
+      white-space: nowrap;
     }
 
     .brand-title span {
       font-weight: 400;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-left: 4px;
+      font-size: 0.85rem;
+      margin-left: 6px;
     }
 
     nav ul {
       display: flex;
       list-style: none;
-      gap: 1.6rem;
+      gap: 1.4rem;
       align-items: center;
     }
 
     nav ul li a {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -132,6 +117,28 @@
       font-size: 0.6rem;
     }
 
+    .nav-social {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-left: 1.1rem;
+      padding-left: 1.1rem;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .nav-social a {
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-social a:hover {
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
     .menu-toggle {
       display: none;
       background: none;
@@ -142,17 +149,16 @@
       cursor: pointer;
     }
 
-    /* HERO BANNER */
+    /* HERO BANNER (ESTILO HIDROPROF) */
     .hero {
       position: relative;
-      min-height: 68vh;
+      min-height: 64vh;
       display: flex;
       align-items: center;
       padding: 7.5rem 1.5rem 4.5rem;
       background:
-        radial-gradient(circle at 80% 30%, rgba(0, 212, 255, 0.12), transparent 50%),
-        linear-gradient(90deg, rgba(9, 11, 15, 0.97) 0%, rgba(9, 11, 15, 0.85) 60%, rgba(9, 11, 15, 0.55) 100%),
-        url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        linear-gradient(90deg, rgba(15, 17, 21, 0.95) 0%, rgba(15, 17, 21, 0.78) 55%, rgba(15, 17, 21, 0.35) 100%),
+        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -170,27 +176,24 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.6rem;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
       font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 1rem;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
       color: #ffffff;
-      max-width: 820px;
-    }
-
-    .hero h1 span {
-      color: var(--accent);
+      text-transform: uppercase;
     }
 
     .hero p.subtitle {
-      font-size: 1.08rem;
-      color: var(--text-muted);
-      max-width: 680px;
-      margin-bottom: 2.2rem;
+      font-size: 1.05rem;
+      color: #d1d5db;
+      max-width: 620px;
+      margin-bottom: 2.1rem;
+      line-height: 1.6;
     }
 
     .hero-actions {
@@ -205,11 +208,11 @@
       gap: 0.5rem;
       padding: 0.85rem 1.6rem;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      border-radius: 4px;
+      border-radius: 3px;
       transition: all 0.25s ease;
       cursor: pointer;
       border: none;
@@ -217,54 +220,23 @@
 
     .btn-primary {
       background-color: var(--accent);
-      color: #090b0f;
+      color: #0f1115;
     }
 
     .btn-primary:hover {
       background-color: var(--accent-hover);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px var(--accent-glow);
     }
 
     .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
+      background: rgba(15, 17, 21, 0.55);
+      border: 1px solid #4b5563;
+      color: #ffffff;
     }
 
     .btn-outline:hover {
       border-color: var(--accent);
       color: var(--accent);
-    }
-
-    /* TRUST STRIP */
-    .trust-strip {
-      background: #0c0f14;
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 1.2rem 1.5rem;
-    }
-
-    .trust-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .trust-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      color: #d1d5db;
     }
 
     /* SECTIONS GENERAL */
@@ -286,7 +258,7 @@
     }
 
     .section-header h2 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
       text-transform: uppercase;
       color: #ffffff;
@@ -305,64 +277,55 @@
       background-color: var(--accent);
     }
 
-    /* ENFOQUE & PERFIL EJECUTIVO */
+    /* NOSOTROS / ENFOQUE (BLOQUES ALTERNADOS COMO HIDROPROF) */
     .split-row {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1fr 1fr;
       gap: 3rem;
       align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .split-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .split-row.reverse .split-media {
+      order: 2;
+    }
+
+    .split-row.reverse .split-text {
+      order: 1;
+    }
+
+    .split-media img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      display: block;
+    }
+
+    .split-text h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
     }
 
     .split-text p {
       color: var(--text-muted);
       font-size: 0.96rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
 
     .split-text strong {
       color: #ffffff;
     }
 
-    .quote-box {
-      margin-top: 1.5rem;
-      padding: 1.1rem 1.4rem;
-      background: var(--bg-card);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 4px 4px 0;
-      font-style: italic;
-      color: #e5e7eb;
-      font-size: 0.94rem;
-    }
-
-    .metrics-panel {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .metric-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      padding: 1.5rem 1.25rem;
-      border-radius: 4px;
-    }
-
-    .metric-card .num {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 0.3rem;
-    }
-
-    .metric-card .label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* SERVICES & PORTFOLIO GRIDS */
+    /* CARDS GRID (SERVICIOS & PORTAFOLIO) */
     .cards-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -393,14 +356,14 @@
     }
 
     .info-card h3 {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
 
     .info-card .meta {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #ffffff;
       margin-bottom: 0.75rem;
@@ -411,12 +374,11 @@
       font-size: 0.88rem;
       color: var(--text-muted);
       line-height: 1.6;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
 
     .info-card ul {
       list-style: none;
-      margin-top: 0.5rem;
     }
 
     .info-card ul li {
@@ -428,7 +390,7 @@
     }
 
     .info-card ul li::before {
-      content: "▹";
+      content: "▪";
       position: absolute;
       left: 0;
       color: var(--accent);
@@ -436,7 +398,7 @@
 
     .card-link {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -444,14 +406,14 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      margin-top: auto;
+      margin-top: 0.75rem;
     }
 
     .card-link:hover {
       text-decoration: underline;
     }
 
-    /* CREDENTIALS TABLE */
+    /* CREDENCIALES TABLE */
     .cred-table-wrapper {
       overflow-x: auto;
       background: var(--bg-card);
@@ -473,11 +435,11 @@
 
     th {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(0, 0, 0, 0.25);
     }
 
     td {
@@ -501,7 +463,7 @@
 
     .verify-pill:hover {
       background: var(--accent);
-      color: #090b0f;
+      color: #0f1115;
     }
 
     /* CONTACT SECTION */
@@ -580,7 +542,7 @@
 
     /* FOOTER */
     footer {
-      background: #06080b;
+      background: #0a0c0f;
       border-top: 1px solid var(--border-subtle);
       padding: 2rem 1.5rem;
       text-align: center;
@@ -594,7 +556,7 @@
     }
 
     /* RESPONSIVE */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .split-row,
       .contact-grid,
       .cards-grid-2 {
@@ -602,12 +564,33 @@
         gap: 2rem;
       }
 
+      .split-row.reverse .split-media,
+      .split-row.reverse .split-text {
+        order: unset;
+      }
+
       .cards-grid-3 {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
+      .nav-container {
+        flex-wrap: wrap;
+      }
+
+      .nav-social {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+        padding-left: 0;
+        padding-top: 0.65rem;
+        margin-top: 0.65rem;
+        border-left: none;
+        border-top: 1px solid var(--border-subtle);
+        gap: 1.4rem;
+      }
+
       .menu-toggle {
         display: block;
       }
@@ -633,8 +616,7 @@
         display: none;
       }
 
-      .cards-grid-3,
-      .metrics-panel {
+      .cards-grid-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -646,15 +628,17 @@
   <header>
     <div class="nav-container">
       <a href="#inicio" class="brand">
-        <img src="img/LOGO.png" alt="Logo Elherian" style="height: 65px; width: auto; border-radius: 6px; object-fit: contain; display: block; flex-shrink: 0;">
-        <div class="brand-title">ELHERIAN <span>DATA & IT GOVERNANCE</span></div>
+        <img src="img/logo-elherian.png" alt="Logo ELHERIAN" style="height: 60px; width: auto; object-fit: contain; display: block; flex-shrink: 0;">
+        <div class="brand-title">ELHERIAN <span>DATA &amp; IT</span></div>
       </a>
+
       <button class="menu-toggle" aria-label="Abrir menú" onclick="document.getElementById('nav-list').classList.toggle('open')">☰</button>
+
       <nav>
         <ul id="nav-list">
           <li><a href="#inicio" class="active">Inicio</a></li>
           <li class="nav-dot">•</li>
-          <li><a href="#enfoque">Enfoque</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
           <li class="nav-dot">•</li>
           <li><a href="#servicios">Servicios</a></li>
           <li class="nav-dot">•</li>
@@ -665,104 +649,94 @@
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
+
+      <div class="nav-social">
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/Marcelo-Domínguez" target="_blank" rel="noopener" aria-label="LinkedIn ELHERIAN" title="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <!-- GitHub -->
+        <a href="https://github.com/Murdrek" target="_blank" rel="noopener" aria-label="GitHub ELHERIAN" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </a>
+        <!-- WhatsApp Directo -->
+        <a href="https://wa.me/56963935994?text=Hola%20ELHERIAN,%20me%20interesa%20conversar%20sobre%20una%20consultor%C3%ADa." target="_blank" rel="noopener" aria-label="WhatsApp ELHERIAN" title="WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12.031 2C6.508 2 2.023 6.485 2.023 12.008c0 1.766.461 3.488 1.338 5.007L2 22l5.125-1.344a9.956 9.956 0 0 0 4.906 1.293h.004c5.522 0 10.008-4.485 10.008-10.008 0-2.674-1.041-5.188-2.931-7.079A9.939 9.939 0 0 0 12.031 2zm5.826 14.122c-.246.693-1.428 1.326-1.983 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.678-.621-2.951-1.274-4.878-4.246-5.025-4.442-.147-.196-1.201-1.598-1.201-3.048 0-1.45.76-2.163 1.03-2.458.27-.295.589-.369.786-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.246.591.835 2.037.909 2.185.074.148.123.32.025.516-.098.197-.147.32-.295.492-.147.172-.31.384-.442.516-.147.147-.301.307-.129.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.737-.861.934-1.156.196-.295.393-.246.663-.147.27.098 1.719.811 2.014.959.295.147.491.221.565.344.074.123.074.713-.172 1.406z"/></svg>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- BANNER HERO -->
+  <!-- BANNER HERO (ESTILO HIDROPROF) -->
   <section id="inicio" class="hero">
     <div class="hero-inner">
-      <span class="hero-kicker">Data & Analytics Consulting SpA</span>
-      <h1>Traduciendo datos complejos en <span>decisiones estratégicas</span> de negocio.</h1>
-      <p class="subtitle">Más de 20 años liderando servicios tecnológicos críticos en Retail, Finanzas, Gobierno e Industria —integrando Ciencia de Datos Aplicada (Python, SQL, Machine Learning), Arquitectura Cloud/IoT y Gobernanza TI bajo metodología PACE.</p>
+      <span class="hero-kicker">Ingeniería de Datos, Cloud &amp; Gobernanza TI</span>
+      <h1>ELHERIAN</h1>
+      <p class="subtitle">Traduciendo datos complejos en decisiones estratégicas de negocio. Más de 20 años liderando servicios TI críticos junto a Ciencia de Datos Aplicada, Cloud AWS e IoT.</p>
       <div class="hero-actions">
         <a href="#contacto" class="btn btn-primary">Agendar Diagnóstico Técnico</a>
-        <a href="#portafolio" class="btn btn-outline">Explorar Casos en GitHub</a>
+        <a href="#portafolio" class="btn btn-outline">Ver Portafolio en GitHub</a>
       </div>
     </div>
   </section>
 
-  <!-- CINTA DE RESPALDO -->
-  <div class="trust-strip">
-    <div class="trust-inner">
-      <span>Respaldo Técnico & Trayectoria:</span>
-      <div class="trust-badges">
-        <span>Google Data Analytics</span>
-        <span>•</span>
-        <span>IBM Data Science</span>
-        <span>•</span>
-        <span>AWS Cloud</span>
-        <span>•</span>
-        <span>Yonsei IoT</span>
-        <span>•</span>
-        <span>NEC · TIVIT · Entel</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECCIÓN ENFOQUE & LIDERAZGO -->
-  <section id="enfoque" class="section-alt">
+  <!-- SECCIÓN NOSOTROS / ENFOQUE -->
+  <section id="nosotros" class="section-alt">
     <div class="container">
       <div class="section-header">
-        <h2>Enfoque y Dirección Ejecutiva</h2>
+        <h2>Nosotros</h2>
       </div>
 
+      <!-- BLOQUE 1 -->
       <div class="split-row">
-        <div class="split-text">
-          <p><strong>Elherian (Data & Analytics Consulting SpA)</strong> nace de la convergencia entre más de dos décadas de experiencia en <strong>IT Service Delivery Management (SDM)</strong> y el dominio moderno de la <strong>Ciencia de Datos Aplicada</strong>.</p>
-          <p>Dirigida por <strong>Marcelo Domínguez Herrera</strong> (Ingeniero en Informática), nuestra práctica entiende los dolores operativos reales de las organizaciones —cumplimiento de SLAs, continuidad operativa, control presupuestario y mitigación de riesgos— para resolverlos mediante evidencia estadística, modelos predictivos y arquitecturas escalables en la nube.</p>
-          <p>Cada proyecto se ejecuta bajo estándares metodológicos auditables como el framework <strong>PACE</strong> (Plan, Analyze, Construct, Execute), <strong>CRISP-DM</strong> y gobernanza ágil (Scrum/Kanban).</p>
-
-          <div class="quote-box">
-            “Donde los datos cuentan su historia, construyo la infraestructura para guiar el negocio.”
-          </div>
+        <div class="split-media">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1000&q=80" alt="Estrategia y Gobernanza TI Elherian">
         </div>
+        <div class="split-text">
+          <h3>Dirección Ejecutiva &amp; Gobernanza TI</h3>
+          <p><strong>Elherian (Data &amp; Analytics Consulting SpA)</strong> integra más de dos décadas de liderazgo en <strong>IT Service Delivery Management (SDM)</strong> en sectores de alta exigencia como Retail, Finanzas, Gobierno e Industria (NEC Corporation, TIVIT LATAM, Entel).</p>
+          <p>Dirigida por <strong>Marcelo Domínguez Herrera</strong> (Ingeniero en Informática), nuestra firma aborda los dolores operativos reales del negocio —cumplimiento de SLAs, continuidad operativa (DRP) y control presupuestario— transformándolos en soluciones medibles.</p>
+        </div>
+      </div>
 
-        <div class="metrics-panel">
-          <div class="metric-card">
-            <span class="num">+20 Años</span>
-            <span class="label">Liderando servicios TI críticos en Retail, Finanzas, Gobierno e Industria (NEC, TIVIT, Entel).</span>
-          </div>
-          <div class="metric-card">
-            <span class="num">PACE & ML</span>
-            <span class="label">Modelado predictivo en Python, SQL, Scikit-Learn y analítica ejecutiva Power BI.</span>
-          </div>
-          <div class="metric-card">
-            <span class="num">Cloud & IoT</span>
-            <span class="label">Arquitecturas AWS, Edge/Fog Computing y telemetría operativa en tiempo real.</span>
-          </div>
-          <div class="metric-card">
-            <span class="num">ITIL & Ágil</span>
-            <span class="label">Gobernanza TI, auditoría de ciberseguridad, continuidad (DRP) y gestión Scrum.</span>
-          </div>
+      <!-- BLOQUE 2 -->
+      <div class="split-row reverse">
+        <div class="split-media">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" alt="Ciencia de Datos y Analítica Avanzada">
+        </div>
+        <div class="split-text">
+          <h3>Ciencia de Datos Aplicada &amp; Arquitectura Cloud</h3>
+          <p>Combinamos estadística inferencial, modelado predictivo en <strong>Python y SQL</strong>, inteligencia de negocios en <strong>Power BI</strong> e infraestructuras conectadas en <strong>AWS e IoT</strong>.</p>
+          <p>Cada proyecto se ejecuta bajo estándares metodológicos auditables como el framework <strong>PACE</strong> (Plan, Analyze, Construct, Execute), <strong>CRISP-DM</strong> y gestión ágil (Scrum/Kanban), garantizando trazabilidad desde el dato crudo hasta la toma de decisiones gerenciales.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECCIÓN SERVICIOS B2B -->
+  <!-- SECCIÓN SERVICIOS -->
   <section id="servicios">
     <div class="container">
       <div class="section-header">
-        <h2>Soluciones y Servicios</h2>
+        <h2>Servicios</h2>
       </div>
 
       <div class="cards-grid-2">
         <div class="info-card">
           <div>
-            <h3>1. Analítica Avanzada, BI & Ciencia de Datos</h3>
+            <h3>1. Analítica Avanzada, BI &amp; Ciencia de Datos</h3>
             <span class="meta">Python · SQL · PostgreSQL · Power BI · Machine Learning</span>
             <p>Transformamos registros operativos dispersos en sistemas de inteligencia de negocio y modelos predictivos accionables para gerencia.</p>
             <ul>
               <li>Dashboards ejecutivos y arquitectura de datos (ETL, KPIs, CSAT/NPS, RLS).</li>
-              <li>Modelos predictivos de fuga de clientes (Churn), demanda y optimización de precios.</li>
-              <li>Auditoría estadística, limpieza profunda y automatización de reportes bajo PACE.</li>
+              <li>Modelos predictivos de fuga de clientes (Churn), demanda y optimización tarifaria.</li>
+              <li>Auditoría estadística, limpieza profunda y automatización bajo metodología PACE.</li>
             </ul>
           </div>
         </div>
 
         <div class="info-card">
           <div>
-            <h3>2. Gobernanza TI, Continuidad & Ciberseguridad</h3>
+            <h3>2. Gobernanza TI, Continuidad &amp; Ciberseguridad</h3>
             <span class="meta">ITIL 4 · SLAs · DRP · Leyes N° 21.663 y N° 21.719</span>
             <p>Aseguramos la estabilidad operacional, control financiero y cumplimiento normativo de la infraestructura tecnológica empresarial.</p>
             <ul>
@@ -775,7 +749,7 @@
 
         <div class="info-card">
           <div>
-            <h3>3. Arquitectura Cloud (AWS) & Ecosistemas IoT</h3>
+            <h3>3. Arquitectura Cloud (AWS) &amp; Ecosistemas IoT</h3>
             <span class="meta">Amazon Web Services · Edge/Fog Computing · Telemetría</span>
             <p>Diseñamos infraestructuras conectadas y resilientes en la nube para capturar, procesar y visualizar datos desde terreno en tiempo real.</p>
             <ul>
@@ -788,7 +762,7 @@
 
         <div class="info-card">
           <div>
-            <h3>4. Arquitectura Web, UX/UI & E-Commerce</h3>
+            <h3>4. Arquitectura Web, UX/UI &amp; E-Commerce</h3>
             <span class="meta">HTML5/CSS3 · WordPress · WooCommerce · IA Generativa</span>
             <p>Construimos plataformas digitales rápidas, centradas en la experiencia de usuario y optimizadas para conversión comercial.</p>
             <ul>
@@ -802,76 +776,76 @@
     </div>
   </section>
 
-  <!-- SECCIÓN PORTAFOLIO APLICADO (GITHUB) -->
+  <!-- SECCIÓN PORTAFOLIO (GITHUB) -->
   <section id="portafolio" class="section-alt">
     <div class="container">
       <div class="section-header">
-        <h2>Portafolio Analítico & Proyectos (GitHub)</h2>
+        <h2>Portafolio Analítico (GitHub)</h2>
       </div>
 
       <div class="cards-grid-3">
         <div class="info-card">
           <div>
             <h3>Predicción de Satisfacción de Clientes</h3>
-            <span class="meta">Machine Learning · Clasificación · 129.880 registros</span>
-            <p>Modelo predictivo basado en Árboles de Decisión para identificar los factores operativos críticos que determinan la satisfacción de pasajeros en aerolíneas.</p>
+            <span class="meta">Machine Learning · 129.880 registros</span>
+            <p>Clasificador basado en Árboles de Decisión para identificar los factores operativos críticos que determinan la satisfacción de pasajeros en aerolíneas.</p>
           </div>
-          <a href="https://github.com/Murdrek/Airline-passenger-satisfaction-Prediction" target="_blank" rel="noopener" class="card-link">Ver repositorio en GitHub →</a>
+          <a href="https://github.com/Murdrek/Airline-passenger-satisfaction-Prediction" target="_blank" rel="noopener" class="card-link">Ver repositorio →</a>
         </div>
 
         <div class="info-card">
           <div>
-            <h3>Análisis de Fuga y Telemetría Vial (Waze)</h3>
-            <span class="meta">Framework PACE · Python · Estadística Inferencial</span>
-            <p>Pipeline analítico de extremo a extremo para detectar patrones de abandono en conductores frecuentes ("Super-Drivers") y diseñar estrategias de retención.</p>
+            <h3>Análisis de Fuga y Telemetría (Waze)</h3>
+            <span class="meta">Framework PACE · Python · Estadística</span>
+            <p>Pipeline analítico de extremo a extremo para detectar patrones de abandono en conductores frecuentes ("Super-Drivers") y optimizar retención.</p>
           </div>
-          <a href="https://github.com/Murdrek/Waze_Churn_Analysis" target="_blank" rel="noopener" class="card-link">Ver repositorio en GitHub →</a>
+          <a href="https://github.com/Murdrek/Waze_Churn_Analysis" target="_blank" rel="noopener" class="card-link">Ver repositorio →</a>
         </div>
 
         <div class="info-card">
           <div>
             <h3>Optimización Tarifaria (Automatidata)</h3>
-            <span class="meta">Regresión Lineal Múltiple · Ingeniería de Variables</span>
-            <p>Procesamiento de datos masivos de movilidad urbana en Nueva York con validación de supuestos estadísticos para predecir tarifas óptimas por ruta y tráfico.</p>
+            <span class="meta">Regresión Lineal Múltiple · Variables</span>
+            <p>Procesamiento de datos masivos de movilidad urbana en Nueva York con validación de supuestos estadísticos para predecir tarifas óptimas.</p>
           </div>
-          <a href="https://github.com/Murdrek/taxi-fare-estimation-automatidata" target="_blank" rel="noopener" class="card-link">Ver repositorio en GitHub →</a>
+          <a href="https://github.com/Murdrek/taxi-fare-estimation-automatidata" target="_blank" rel="noopener" class="card-link">Ver repositorio →</a>
         </div>
 
         <div class="info-card">
           <div>
             <h3>Modelado de ROI en Marketing (OLS)</h3>
-            <span class="meta">Econometría · Regresión OLS · Multicolinealidad</span>
-            <p>Pipeline evolutivo para optimizar presupuestos publicitarios y proyectar ingresos corporativos resolviendo colinealidad entre canales de inversión.</p>
+            <span class="meta">Econometría · Regresión OLS</span>
+            <p>Pipeline evolutivo para optimizar presupuestos publicitarios y proyectar ingresos resolviendo multicolinealidad entre canales.</p>
           </div>
-          <a href="https://github.com/Murdrek/Marketing-ROI-Regression" target="_blank" rel="noopener" class="card-link">Ver repositorio en GitHub →</a>
+          <a href="https://github.com/Murdrek/Marketing-ROI-Regression" target="_blank" rel="noopener" class="card-link">Ver repositorio →</a>
         </div>
 
         <div class="info-card">
           <div>
             <h3>Clasificador Automatizado de Reclamos</h3>
-            <span class="meta">NLP / Clasificación · Gestión de Riesgo Operativo</span>
-            <p>Flujo reproducible de Machine Learning orientado a priorizar y automatizar la moderación de reclamos de usuarios en plataformas digitales.</p>
+            <span class="meta">Machine Learning · Riesgo Operativo</span>
+            <p>Flujo reproducible orientado a priorizar y automatizar la moderación de reclamos generados por usuarios en plataformas digitales.</p>
           </div>
-          <a href="https://github.com/Murdrek/Claim-Classifier-Tiktok" target="_blank" rel="noopener" class="card-link">Ver repositorio en GitHub →</a>
+          <a href="https://github.com/Murdrek/Claim-Classifier-Tiktok" target="_blank" rel="noopener" class="card-link">Ver repositorio →</a>
         </div>
 
         <div class="info-card">
           <div>
             <h3>Segmentación y Clustering K-Means</h3>
-            <span class="meta">Aprendizaje No Supervisado · Scikit-Learn</span>
-            <p>Agrupamiento multivariable y análisis exploratorio para descubrir perfiles ocultos y patrones estructurales en conjuntos de datos complejos.</p>
+            <span class="meta">Aprendizaje No Supervisado · Python</span>
+            <p>Agrupamiento multivariable y análisis exploratorio para descubrir perfiles ocultos y patrones estructurales en conjuntos complejos.</p>
           </div>
-          <a href="https://github.com/Murdrek" target="_blank" rel="noopener" class="card-link">Explorar portafolio completo →</a>
+          <a href="https://github.com/Murdrek" target="_blank" rel="noopener" class="card-link">Explorar GitHub completo →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECCIÓN CREDENCIALES VERIFICABLES -->
+  <!-- SECCIÓN CREDENCIALES -->
   <section id="credenciales">
     <div class="container">
       <div class="section-header">
-        <h2>Certificaciones y Respaldo Académico</h2>
+        <h2>Credenciales y Respaldo Académico</h2>
       </div>
 
       <div class="cred-table-wrapper">
@@ -880,7 +854,7 @@
             <tr>
               <th>Programa / Certificación</th>
               <th>Institución Emisora</th>
-              <th>Área de Especialización</th>
+              <th>Especialización</th>
               <th>Validación</th>
             </tr>
           </thead>
@@ -888,23 +862,23 @@
             <tr>
               <td><strong>Google Advanced Data Analytics (160 h)</strong></td>
               <td>Google / Coursera</td>
-              <td>Ciencia de Datos, Estadística, Regresión & Machine Learning (PACE)</td>
+              <td>Ciencia de Datos, Estadística, Regresión &amp; Machine Learning (PACE)</td>
               <td><a href="https://coursera.org/verify/professional-cert/1XOJH93CC835" target="_blank" rel="noopener" class="verify-pill">Verificar ID</a></td>
             </tr>
             <tr>
-              <td><strong>IBM Data Science & Applied Capstone</strong></td>
+              <td><strong>IBM Data Science &amp; Applied Capstone</strong></td>
               <td>IBM / Coursera</td>
-              <td>Python, SQL, Análisis Exploratorio, Visualización & Modelado Predictivo</td>
+              <td>Python, SQL, Análisis Exploratorio, Visualización &amp; Modelado Predictivo</td>
               <td><a href="https://coursera.org/verify/HIBIBOPSVZA2" target="_blank" rel="noopener" class="verify-pill">Verificar ID</a></td>
             </tr>
             <tr>
-              <td><strong>AWS Cloud Technical Essentials & Migration</strong></td>
+              <td><strong>AWS Cloud Technical Essentials &amp; Migration</strong></td>
               <td>Amazon Web Services</td>
               <td>Arquitectura Cloud, Alta Disponibilidad y Estrategias de Migración</td>
               <td><span style="color: var(--accent); font-size: 0.8rem;">Acreditado 2026</span></td>
             </tr>
             <tr>
-              <td><strong>IoT Wireless & Cloud Computing Technologies</strong></td>
+              <td><strong>IoT Wireless &amp; Cloud Computing Technologies</strong></td>
               <td>Yonsei University</td>
               <td>Arquitecturas IoT, Sensores, Edge/Fog Computing y Telemetría Cloud</td>
               <td><a href="https://coursera.org/verify/CL6X5X7331KS" target="_blank" rel="noopener" class="verify-pill">Verificar ID</a></td>
@@ -931,7 +905,7 @@
   <section id="contacto" class="section-alt">
     <div class="container">
       <div class="section-header">
-        <h2>Contacto y Consultoría</h2>
+        <h2>Contacto</h2>
       </div>
 
       <div class="contact-grid">
@@ -943,7 +917,7 @@
             <strong>Marcelo Domínguez Herrera — Ingeniero en Informática</strong>
           </div>
           <div class="contact-item">
-            <span>Ubicación & Cobertura</span>
+            <span>Ubicación &amp; Cobertura</span>
             <strong>Viña del Mar / Valparaíso — Consultoría Remota y Presencial en Chile</strong>
           </div>
           <div class="contact-item">
@@ -951,12 +925,12 @@
             <strong><a href="https://wa.me/56963935994" target="_blank" rel="noopener">+56 9 6393 5994</a></strong>
           </div>
           <div class="contact-item">
-            <span>Correo & Perfiles Profesionales</span>
+            <span>Correo &amp; Perfiles Profesionales</span>
             <strong>mdominguezh@gmail.com · <a href="https://github.com/Murdrek" target="_blank" rel="noopener" style="color: var(--accent);">GitHub</a> · <a href="https://www.linkedin.com/in/Marcelo-Domínguez" target="_blank" rel="noopener" style="color: var(--accent);">LinkedIn</a></strong>
           </div>
 
           <div style="margin-top: 1.75rem;">
-            <a href="https://wa.me/56963935994?text=Hola%20Marcelo,%20me%20interesa%20conversar%20sobre%20una%20consultor%C3%ADa%20con%20Elherian." target="_blank" rel="noopener" class="btn btn-primary">Contactar por WhatsApp</a>
+            <a href="https://wa.me/56963935994?text=Hola%20ELHERIAN,%20me%20interesa%20conversar%20sobre%20una%20consultor%C3%ADa." target="_blank" rel="noopener" class="btn btn-primary">Contactar por WhatsApp</a>
           </div>
         </div>
 
@@ -1003,8 +977,36 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>© 2026 <span>ELHERIAN</span> — Data & Analytics Consulting SpA | Inteligencia de Datos, Cloud & Gobernanza TI</p>
+    <p>© 2026 <span>ELHERIAN</span> — Data &amp; Analytics Consulting SpA | Ingeniería de Datos, Cloud &amp; Gobernanza TI</p>
   </footer>
 
 </body>
 </html>
+
+
+  
+
+  
+
+ 
+    
+ 
+
+       
+       
+ 
+     
+      
+
+     
+           
+       
+     
+         
+
+        
+
+          
+            
+        
+      
