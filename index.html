@@ -639,6 +639,72 @@
       .cards-grid-3 {
         grid-template-columns: 1fr;
       }
+    .nosotros-editorial {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .nosotros-lead {
+      max-width: 820px;
+      margin-bottom: 3rem;
+    }
+
+    .nosotros-lead h3 {
+      color: #e5b822;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .nosotros-lead p {
+      color: #d4d4d8;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .nosotros-pilares {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pilar-card {
+      background-color: #050507;
+      border: 1px solid rgba(229, 184, 34, 0.22);
+      border-top: 2px solid #e5b822;
+      border-radius: 6px;
+      padding: 1.75rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pilar-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229, 184, 34, 0.65);
+    }
+
+    .pilar-num {
+      display: block;
+      color: #e5b822;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.6rem;
+    }
+
+    .pilar-card h4 {
+      color: #f4f4f6;
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pilar-card p {
+      color: #a1a1aa;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin: 0;
+    }
     }
   </style>
 </head>
@@ -700,37 +766,50 @@
   </section>
 
   <!-- SECCIÓN NOSOTROS / ENFOQUE -->
-  <section id="nosotros" class="section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2>Nosotros</h2>
+ <section id="nosotros" class="section-alt">
+  <div class="nosotros-editorial">
+    <div class="section-header">
+      <h2>NOSOTROS</h2>
+      <div class="accent-line"></div>
+    </div>
+
+    <div class="nosotros-lead">
+      <h3>Gobierno Corporativo de Datos &amp; Continuidad Operacional</h3>
+      <p>
+        <strong>Elherian</strong> es una firma de consultoría boutique especializada en alinear la arquitectura tecnológica y la inteligencia de datos con los objetivos financieros y operacionales de la alta dirección.
+      </p>
+      <p>
+        Ayudamos a organizaciones en crecimiento y empresas consolidadas a superar la fragmentación de información, controlar riesgos operacionales y garantizar la continuidad de sus servicios críticos mediante <strong>gobierno TI, analítica predictiva y cumplimiento normativo</strong>.
+      </p>
+    </div>
+
+    <div class="nosotros-pilares">
+      <div class="pilar-card">
+        <span class="pilar-num">01 · ARQUITECTURA &amp; GOBIERNO</span>
+        <h4>Datos Auditables y Trazables</h4>
+        <p>
+          Diseñamos modelos dimensionales, reglas de calidad y políticas de seguridad de acceso para transformar fuentes dispersas en una única fuente de verdad ejecutiva.
+        </p>
       </div>
-<!-- BLOQUE 1 -->
-      <div class="split-row">
-        <div class="split-media">
-          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80" alt="Arquitectura Corporativa y Estrategia Ejecutiva Elherian" style="filter: brightness(0.82) contrast(1.12);">
-        </div>
-        <div class="split-text">
-          <h3>Gobierno Corporativo de Datos &amp; Continuidad Operacional</h3>
-          <p><strong>Elherian</strong> es una firma de consultoría boutique especializada en alinear la arquitectura tecnológica y la inteligencia de datos con los objetivos financieros y operacionales de la alta dirección.</p>
-          <p>Ayudamos a organizaciones en crecimiento y empresas consolidadas a superar la fragmentación de información, controlar riesgos operacionales y garantizar la continuidad de sus servicios críticos mediante <strong>gobierno TI, analítica predictiva y cumplimiento normativo</strong>.</p>
-        </div>
+
+      <div class="pilar-card">
+        <span class="pilar-num">02 · CIENCIA DE DATOS</span>
+        <h4>Evidencia sobre Intuición</h4>
+        <p>
+          Aplicamos estadística inferencial y modelado predictivo para anticipar comportamientos, detectar anomalías operacionales y respaldar decisiones de inversión.
+        </p>
       </div>
-     
-      <!-- BLOQUE 2 -->
-      <div class="split-row reverse">
-        <div class="split-media">
-          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" alt="Ciencia de Datos y Analítica Avanzada">
-        </div>
-        <div class="split-text">
-          <h3>Ciencia de Datos Aplicada &amp; Arquitectura Cloud</h3>
-          <p>Combinamos estadística inferencial, modelado predictivo en <strong>Python y SQL</strong>, inteligencia de negocios en <strong>Power BI</strong> e infraestructuras conectadas en <strong>AWS e IoT</strong>.</p>
-          <p>Cada proyecto se ejecuta bajo estándares metodológicos auditables como el framework <strong>PACE</strong> (Plan, Analyze, Construct, Execute), <strong>CRISP-DM</strong> y gestión ágil (Scrum/Kanban), garantizando trazabilidad desde el dato crudo hasta la toma de decisiones gerenciales.</p>
-        </div>
+
+      <div class="pilar-card">
+        <span class="pilar-num">03 · CONTINUIDAD &amp; RIESGO</span>
+        <h4>Resiliencia Operacional</h4>
+        <p>
+          Integramos estándares de gestión de servicios, ciberseguridad y protección de datos personales para que el crecimiento analítico opere bajo control normativo.
+        </p>
       </div>
     </div>
-  </section>
-
+  </div>
+</section>
   <!-- SECCIÓN SERVICIOS -->
   <section id="servicios">
     <div class="container">
