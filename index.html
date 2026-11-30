@@ -10,16 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #0f1115;
-      --bg-section: #15181e;
-      --bg-card: #1b1f27;
-      --bg-card-hover: #222731;
+   :root {
+      --bg-main: #050507;        /* Negro profundo */
+      --bg-alt: #0b0c0f;         /* Negro carbón sutil para secciones alternas */
+      --bg-card: #111318;        /* Tarjetas en negro elevado */
       --accent: #e5b822;
-      --accent-hover: #f3c62f;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --border-subtle: #272c36;
+      --text-main: #f4f4f6;
+      --text-muted: #b0b5c0;
+      --border-subtle: rgba(255, 255, 255, 0.08);
     }
 
     * {
@@ -151,15 +149,15 @@
     }
 
     /* HERO BANNER (ESTILO HIDROPROF) */
-    .hero {
+   .hero {
       position: relative;
       min-height: 64vh;
       display: flex;
       align-items: center;
       padding: 7.5rem 1.5rem 4.5rem;
       background:
-        linear-gradient(90deg, rgba(15, 17, 21, 0.96) 0%, rgba(15, 17, 21, 0.65) 48%, rgba(15, 17, 21, 0.12) 100%),
-  url('img/LOGO_ELHERIAN_banner.webp') right center/cover no-repeat;
+        linear-gradient(90deg, rgba(5, 5, 7, 0.88) 0%, rgba(5, 5, 7, 0.42) 52%, rgba(5, 5, 7, 0.04) 100%),
+        url('img/LOGO_ELHERIAN_banner.webp') right center/cover no-repeat;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -674,9 +672,9 @@
  <!-- BANNER HERO -->
   <section id="inicio" class="hero">
     <div class="hero-inner">
-      <span class="hero-kicker">"Un faro de razón y ritmo sobre el abismo de lo incierto"</span>
       <h1>Elherian</h1>
-      <p class="subtitle">Ciencia de datos de extremo a extremo: recolectamos y depuramos información estructurada y no estructurada, exploramos patrones estadísticos, entrenamos modelos predictivos y comunicamos hallazgos claros para respaldar decisiones estratégicas.</p>
+      <p class="subtitle" style="margin-bottom: 0.9rem;">Ciencia de datos de extremo a extremo: recolectamos y depuramos información estructurada y no estructurada, exploramos patrones estadísticos, entrenamos modelos predictivos y comunicamos hallazgos claros para respaldar decisiones estratégicas.</p>
+      <p class="hero-kicker" style="display: block; margin-bottom: 1.75rem;">"Un faro de razón y ritmo sobre el abismo de lo incierto"</p>
       <div class="hero-actions">
         <a href="#contacto" class="btn btn-primary">Agendar Diagnóstico Técnico</a>
       </div>
