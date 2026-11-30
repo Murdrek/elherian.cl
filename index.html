@@ -70,10 +70,11 @@
       justify-content: space-between;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
+  /* Logo más grande en la barra superior */
+    .brand img {
+      height: 66px;
+      width: auto;
+      display: block;
     }
 
     .brand-title {
@@ -168,25 +169,27 @@
       width: 100%;
     }
 
-   .hero-kicker {
+  /* Frase poética en cursiva */
+    .hero-kicker {
       display: inline-block;
       color: var(--accent);
-      font-size: 0.88rem;
+      font-size: 0.96rem;
+      font-style: italic;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       margin-bottom: 0.65rem;
       text-transform: none;
     }
 
+   /* Título con inicial mayúscula (Elherian) */
     .hero h1 {
-      font-size: clamp(2.1rem, 3.8vw, 3rem);
+      font-size: clamp(2.3rem, 4vw, 3.2rem);
       font-weight: 600;
       line-height: 1.15;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       margin-bottom: 0.9rem;
       color: #ffffff;
-      text-transform: lowercase;
-    
+      text-transform: none;
     }
 
     .hero p.subtitle {
@@ -671,12 +674,11 @@
  <!-- BANNER HERO -->
   <section id="inicio" class="hero">
     <div class="hero-inner">
-      <span class="hero-kicker">Un faro de razón y ritmo sobre el abismo de lo incierto</span>
+      <span class="hero-kicker">"Un faro de razón y ritmo sobre el abismo de lo incierto"</span>
       <h1>Elherian</h1>
       <p class="subtitle">Ciencia de datos de extremo a extremo: recolectamos y depuramos información estructurada y no estructurada, exploramos patrones estadísticos, entrenamos modelos predictivos y comunicamos hallazgos claros para respaldar decisiones estratégicas.</p>
       <div class="hero-actions">
         <a href="#contacto" class="btn btn-primary">Agendar Diagnóstico Técnico</a>
-        <a href="#portafolio" class="btn btn-outline">Explorar Casos &amp; PoC</a>
       </div>
     </div>
   </section>
