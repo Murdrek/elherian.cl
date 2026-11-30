@@ -151,14 +151,18 @@
     /* HERO BANNER (ESTILO HIDROPROF) */
    .hero {
       position: relative;
-      min-height: 64vh;
+      background: 
+        linear-gradient(
+          90deg, 
+          rgba(5, 5, 7, 0.92) 0%, 
+          rgba(5, 5, 7, 0.78) 42%, 
+          rgba(5, 5, 7, 0.25) 75%, 
+          rgba(5, 5, 7, 0.15) 100%
+        ),
+        url('img/banner_2g') center right / cover no-repeat;
+      min-height: 560px;
       display: flex;
       align-items: center;
-      padding: 7.5rem 1.5rem 4.5rem;
-      background:
-        linear-gradient(90deg, rgba(5, 5, 7, 0.88) 0%, rgba(5, 5, 7, 0.42) 52%, rgba(5, 5, 7, 0.04) 100%),
-        url('img/LOGO_ELHERIAN_banner.webp') right center/cover no-repeat;
-      border-bottom: 1px solid var(--border-subtle);
     }
 
     .hero-inner {
